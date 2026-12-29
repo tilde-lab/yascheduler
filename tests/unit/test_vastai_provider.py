@@ -241,7 +241,7 @@ class TestRequest:
 
         client = VastAIClient.__new__(VastAIClient)
         client._session = MagicMock()
-        client._session.request.side_effect = asyncio.TimeoutError()
+        client._session.request.side_effect = TimeoutError()
         with pytest.raises(VastAIError) as exc_info:
             await client._request("GET", "/x")
         assert exc_info.value.status is None

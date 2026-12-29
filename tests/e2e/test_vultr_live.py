@@ -85,7 +85,7 @@ async def _cleanup_by_body(client: VultrClient, body: str) -> None:
     for key_id in await _matching_key_ids(client, body):
         try:
             await client.delete_ssh_key(key_id)
-        except Exception as err:  # noqa: PERF203 — best-effort per key
+        except Exception as err:  # best-effort per key
             log.error(
                 "[vultr_live][CLEANUP] delete_ssh_key(%s) failed: %s", key_id, err
             )

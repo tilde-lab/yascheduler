@@ -155,7 +155,7 @@ async def test_full_cycle(
         await orchestrator.stop()
         try:
             await asyncio.wait_for(orch_task, timeout=10)
-        except (asyncio.CancelledError, asyncio.TimeoutError):
+        except (TimeoutError, asyncio.CancelledError):
             orch_task.cancel()
 
 

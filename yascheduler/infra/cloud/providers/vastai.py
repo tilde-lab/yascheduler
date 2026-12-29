@@ -279,7 +279,7 @@ class VastAIClient:
         except json.JSONDecodeError as exc:
             msg = f"Invalid JSON response: {exc}"
             raise VastAIError(msg) from exc
-        except (aiohttp.ClientError, asyncio.TimeoutError) as exc:
+        except (TimeoutError, aiohttp.ClientError) as exc:
             msg = f"Transport error: {exc}"
             raise VastAIError(msg) from exc
 
@@ -589,7 +589,9 @@ async def _delete_instance(client: VastAIClient, instance_id: int) -> bool:
 # REQUIRES: client is an open VastAIClient; instance_id is a valid instance id.
 # ENSURES: Returns the instance dict when actual_status == "running". Raises VastAIError on timeout, terminal status, instance-gone (None), or a permanent (4xx non-429) show-instance failure; a transient (429/5xx/transport) show-instance failure is retried until the deadline. Does NOT delete the instance — vastai_create_node wraps this in try/except and runs _delete_instance so the instance is deleted, not best-effort-gone.
 async def wait_until_ready(
-    client: VastAIClient, instance_id: int, timeout: float
+    client: VastAIClient,
+    instance_id: int,
+    timeout: float,  # noqa: ASYNC109
 ) -> VastAIInstance:
     """Poll until the VastAI instance is ready."""
     deadline = asyncio.get_running_loop().time() + timeout

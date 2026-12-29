@@ -394,7 +394,7 @@ async def test_task_input_snapshot_survives_source_removal_and_deployment(
         if orch_task is not None:
             try:
                 await asyncio.wait_for(orch_task, timeout=10)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 orch_task.cancel()
                 with contextlib.suppress(asyncio.CancelledError):
                     await orch_task

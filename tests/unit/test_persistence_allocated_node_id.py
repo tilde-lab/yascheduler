@@ -6,7 +6,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from yascheduler.domain.model import (
@@ -61,8 +61,8 @@ def _row(
         "extra": "{}",
         "error": error,
         "allocated_node_id": allocated_node_id,
-        "created_at": created_at or datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc),
-        "updated_at": updated_at or datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc),
+        "created_at": created_at or datetime(2026, 1, 1, 12, 0, 0, tzinfo=UTC),
+        "updated_at": updated_at or datetime(2026, 1, 1, 12, 0, 0, tzinfo=UTC),
     }
 
 
@@ -142,8 +142,8 @@ class TestRowToTaskAllocatedNodeId:
     async def test_reads_audit_timestamps(self, mocker: MockerFixture) -> None:
         """created_at/updated_at are read from the row (pg8000 returns datetime)."""
         repo = _make_repo(mocker)
-        created = datetime(2026, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
-        updated = datetime(2026, 1, 2, 0, 0, 0, tzinfo=timezone.utc)
+        created = datetime(2026, 1, 1, 0, 0, 0, tzinfo=UTC)
+        updated = datetime(2026, 1, 2, 0, 0, 0, tzinfo=UTC)
         repo._run.side_effect = [  # type: ignore[attr-defined]
             [_row(task_id=1, created_at=created, updated_at=updated)],
             [],

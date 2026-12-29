@@ -70,7 +70,7 @@ def _parse_script_metadata(script_text: str) -> dict[str, str]:
         try:
             k, v = line.split("=")
             script_params[k.strip()] = v.strip()
-        except ValueError:  # noqa: PERF203
+        except ValueError:
             pass
     return script_params
 

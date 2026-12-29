@@ -15,7 +15,7 @@ import logging
 import time
 from asyncio.locks import Event
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from functools import partial
 from typing import TYPE_CHECKING
 
@@ -75,7 +75,7 @@ _DRAIN_TIMEOUT: float = 5.0
 
 async def _asleep_until(end: datetime) -> None:
     """Sleep until :end:."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     if now >= end:
         return
     await asyncio.sleep((end - now).total_seconds())
@@ -200,7 +200,7 @@ class Orchestrator:
         last_msg: str | None = None
         last_qmsg: str | None = None
         while not self._cancellation_event.is_set():
-            end_time = datetime.now(timezone.utc) + timedelta(seconds=10)
+            end_time = datetime.now(UTC) + timedelta(seconds=10)
             # region BLOCK_stats_resilience
             try:
                 async with self._uow_factory() as uow:
@@ -712,7 +712,7 @@ class Orchestrator:
 
         try:
             while not self._cancellation_event.is_set():
-                end_time = datetime.now(timezone.utc) + timedelta(
+                end_time = datetime.now(UTC) + timedelta(
                     seconds=self._sleep_interval,
                 )
                 # region BLOCK_producer_resilience
@@ -743,7 +743,7 @@ class Orchestrator:
                 # join hangs until SIGKILL. Bound it and drop residue on timeout.
                 try:
                     await asyncio.wait_for(queue.join(), _DRAIN_TIMEOUT)
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     logger.warning(
                         "queue %s drain timed out after %ss, dropped %s items",
                         queue.name,

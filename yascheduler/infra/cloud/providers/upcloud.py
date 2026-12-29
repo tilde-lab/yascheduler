@@ -203,7 +203,7 @@ def upcloud_delete_node_sync(
             for attempt in range(1, _DELETE_ATTEMPTS + 1):
                 try:
                     server.destroy()
-                except UpCloudAPIError as exc:  # noqa: PERF203
+                except UpCloudAPIError as exc:
                     if exc.error_code == "SERVER_NOT_FOUND":
                         logger.info("SERVER %s ALREADY GONE", external_id)
                         server_gone = True

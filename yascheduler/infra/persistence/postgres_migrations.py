@@ -24,12 +24,13 @@ import importlib.util
 import inspect
 import logging
 from dataclasses import dataclass
-from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from pg8000 import DatabaseError
 from pg8000.native import Connection
+
+from yascheduler.shared import StrEnum
 
 from .migration_base import EngineInputsContext, Migration
 
@@ -51,7 +52,7 @@ _MIGRATIONS_DIR = Path(__file__).parent / "sql" / "migrations"
 
 # region CLASS_MigrationState
 # PURPOSE: Name every possible packaged-migration versus database-tracker relationship so daemon startup can reject an incompatible database without applying a migration.
-class MigrationState(str, Enum):
+class MigrationState(StrEnum):
     """Database migration compatibility state."""
 
     MISSING = "missing"

@@ -465,7 +465,7 @@ async def test_vastai_live(
         await orchestrator.stop()
         try:
             await asyncio.wait_for(orch_task, timeout=10)
-        except (asyncio.CancelledError, asyncio.TimeoutError):
+        except (TimeoutError, asyncio.CancelledError):
             orch_task.cancel()
         # (b) observed-instance cleanup with loud-fail-on-leak.
         # Use the same label as the test config so orphan scan only matches

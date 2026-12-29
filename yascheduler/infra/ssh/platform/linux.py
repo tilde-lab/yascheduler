@@ -320,7 +320,7 @@ async def _run_apt_with_retry(
     for attempt in range(1, attempts + 1):
         try:
             await run(cmd, check=True)
-        except ProcessError as exc:  # noqa: PERF203
+        except ProcessError as exc:
             if exc.exit_status != _APT_TRANSIENT_EXIT:
                 raise
             last_exc = exc

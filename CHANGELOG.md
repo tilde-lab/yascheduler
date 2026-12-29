@@ -2,10 +2,11 @@
 
 ### BREAKING CHANGE
 
-- Python 3.9 is no longer supported. The package requires Python 3.10 or newer,
-  and `pip` and `uv` refuse to install it on 3.9. A host whose system
-  interpreter is 3.9 (RHEL 9, Debian 11) needs a newer interpreter before the
-  upgrade; no configuration, command-line, or database change comes with it.
+- Python 3.9 and 3.10 are no longer supported. The package requires Python 3.11
+  or newer, and `pip` and `uv` refuse to install it on older versions. A host
+  whose system interpreter is 3.9 (RHEL 9, Debian 11) or 3.10 (Ubuntu 22.04)
+  needs a newer interpreter before the upgrade; no configuration, command-line,
+  or database change comes with it.
 
 ### Fix
 
