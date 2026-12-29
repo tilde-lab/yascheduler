@@ -227,7 +227,7 @@ class SSHMachineSession:
         # early-exit failure.
         try:
             completed = await proc.wait(timeout=_SPAWN_GRACE_SECONDS)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             # Process still running past the grace window — normal spawn.
             # Drop the stderr PIPE so it does not accumulate indefinitely and
             # back-pressure the remote process once the SSH channel window

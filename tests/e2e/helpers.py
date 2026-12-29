@@ -251,7 +251,7 @@ async def stop_orchestrator(
     await orchestrator.stop()
     try:
         await asyncio.wait_for(orch_task, timeout=10)
-    except (asyncio.CancelledError, asyncio.TimeoutError):
+    except (TimeoutError, asyncio.CancelledError):
         orch_task.cancel()
         with contextlib.suppress(asyncio.CancelledError):
             await orch_task

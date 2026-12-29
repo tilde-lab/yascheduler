@@ -229,7 +229,7 @@ class VultrClient:
         except JSONDecodeError as exc:
             msg = f"Invalid JSON response: {exc}"
             raise APIError(msg) from exc
-        except (aiohttp.ClientError, asyncio.TimeoutError) as exc:
+        except (TimeoutError, aiohttp.ClientError) as exc:
             msg = f"Transport error: {exc}"
             raise APIError(msg) from exc
 

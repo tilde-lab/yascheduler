@@ -373,7 +373,7 @@ class CloudProvisionerImpl:
                     session.run("cloud-init status --long --wait"),
                     timeout=adapter.create_node_timeout,
                 )
-            except asyncio.TimeoutError as err:
+            except TimeoutError as err:
                 msg = (
                     f"cloud-init status --long --wait timed out on {node.hostname} "
                     f"after {adapter.create_node_timeout}s"

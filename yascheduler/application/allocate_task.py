@@ -209,7 +209,7 @@ async def _allocate_free_machine(
                 remote_tasks_dir,
             ):
                 return True
-        except Exception as err:  # noqa: PERF203
+        except Exception as err:
             logger.debug(
                 "SESSION_FAILED",
                 extra={

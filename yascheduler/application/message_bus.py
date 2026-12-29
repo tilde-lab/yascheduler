@@ -50,7 +50,7 @@ class MessageBus:
                     result = handler(event)
                     if asyncio.iscoroutine(result):
                         await result
-                except Exception:  # noqa: PERF203
+                except Exception:
                     logger.exception(
                         "message bus handler %s failed for %s",
                         getattr(handler, "__name__", handler),

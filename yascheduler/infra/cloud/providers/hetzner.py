@@ -255,7 +255,7 @@ class HetznerClient:
             # as a transport-level/uncertain failure so callers retry.
             msg = f"Invalid JSON response: {exc}"
             raise HetznerError(msg) from exc
-        except (aiohttp.ClientError, asyncio.TimeoutError) as exc:
+        except (TimeoutError, aiohttp.ClientError) as exc:
             msg = f"Transport error: {exc}"
             raise HetznerError(msg) from exc
 
