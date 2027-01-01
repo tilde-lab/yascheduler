@@ -381,17 +381,16 @@ wheels = [
 
 [[package]]
 name = "azure-mgmt-compute"
-version = "35.0.0"
+version = "39.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "azure-common" },
     { name = "azure-mgmt-core" },
     { name = "isodate" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/49/88/c8e41c48fcf0e4151c34d81eac81464c0a02ecc027126f7482027f3b9d7a/azure_mgmt_compute-35.0.0.tar.gz", hash = "sha256:43196911135507d1ce76f089c4e57d3b225885e5127d023be2ce1c597fd44336", size = 2207762, upload-time = "2025-07-25T03:08:09.395Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7a/df/5b887137f7d70eb2cb43119b2612c71e63758987dcc624bccc2a187aef88/azure_mgmt_compute-39.1.0.tar.gz", hash = "sha256:3b6a1c9aed13edbaee1a54f909b22bc776875194ca0d096bab468d74a27cdc87", size = 703173, upload-time = "2026-12-09T03:17:35.444Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/69/1b/67b10da8a041f7ac643ca2dfaa31e0c777df2ebf8d2d8d122d140960a46b/azure_mgmt_compute-35.0.0-py3-none-any.whl", hash = "sha256:52d18b39da48547a086ba74e418de1bfb1108b8f8c9d6cb002919ece2f3902ed", size = 2403023, upload-time = "2025-07-25T03:08:11.715Z" },
+    { url = "https://files.pythonhosted.org/packages/be/c8/1a87186361be2c92ae31527d86e45deb4e7d5aad63ad72cbe0fedd7dd71b/azure_mgmt_compute-39.1.0-py3-none-any.whl", hash = "sha256:298459c49291561e506ac804976c1f2ba6c6adafc97706defc07f06308396919", size = 598466, upload-time = "2026-12-09T03:17:37.346Z" },
 ]
 
 [[package]]
@@ -4347,7 +4346,7 @@ requires-dist = [
     { name = "asyncssh", specifier = "~=2.11" },
     { name = "asyncstdlib", specifier = "~=3.10" },
     { name = "azure-identity", marker = "extra == 'azure'", specifier = "~=1.16" },
-    { name = "azure-mgmt-compute", marker = "extra == 'azure'", specifier = "~=35.0.0" },
+    { name = "azure-mgmt-compute", marker = "extra == 'azure'", specifier = ">=35.0,<39.2" },
     { name = "azure-mgmt-network", marker = "extra == 'azure'", specifier = "~=22.0.0" },
     { name = "pg8000", specifier = "~=1.19" },
     { name = "python-daemon", specifier = "~=3.1" },
