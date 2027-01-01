@@ -60,7 +60,7 @@ yascheduler = "yascheduler.entrypoints.aiida_plugin:YaScheduler"
 aiida = ["aiida-core"]
 azure = [
   "azure-identity~=1.16",
-  "azure-mgmt-compute~=35.0.0",
+  "azure-mgmt-compute>=35.0,<39.2",
   "azure-mgmt-network~=22.0.0",
 ]
 upcloud = ["upcloud_api~=2.0"]
