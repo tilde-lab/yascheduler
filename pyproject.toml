@@ -61,7 +61,7 @@ aiida = ["aiida-core"]
 azure = [
   "azure-identity~=1.16",
   "azure-mgmt-compute~=35.0.0",
-  "azure-mgmt-network~=22.0.0",
+  "azure-mgmt-network>=22.0,<34.1",
 ]
 upcloud = ["upcloud_api~=2.0"]
 

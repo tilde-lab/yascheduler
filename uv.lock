@@ -408,16 +408,16 @@ wheels = [
 
 [[package]]
 name = "azure-mgmt-network"
-version = "22.0.0"
+version = "34.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "azure-common" },
     { name = "azure-mgmt-core" },
-    { name = "msrest" },
+    { name = "isodate" },
+    { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/bc/79/93634adfaf3005d8417c05a0683f1227a967a4817391969dbfd9d32f77b1/azure-mgmt-network-22.0.0.zip", hash = "sha256:a975a666e89803a07014ffeec9d3e2f2657af16957ac99703fd7a24e4faad409", size = 10394948, upload-time = "2022-10-13T02:04:07.601Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/37/8b/0983e8fdc0a2f86689c81aedcbbd2da266c3b096afce0e750c391057d58f/azure_mgmt_network-34.0.0.tar.gz", hash = "sha256:e2e2f252ddf68e5b8537232881da2a10fcd88ab7b918454b9a1948b0b7893d2c", size = 1150845, upload-time = "2026-12-24T07:25:09.562Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ac/00/910d659d719f0ae1fea3f7728e0bd41380670385278cc7f5be2ff942448b/azure_mgmt_network-22.0.0-py3-none-any.whl", hash = "sha256:87aaeed977760e1a90cf42d6c027759ce6b76a0667eb6d3273dc4ee3024d1fc1", size = 9887974, upload-time = "2022-10-13T02:04:03.573Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/bc/0594c655c904820dac8c44c155e18048519f0e9c3212f58a4d75dce996af/azure_mgmt_network-34.0.0-py3-none-any.whl", hash = "sha256:7df69db39e72be1f29ec4fd5ac3e781e52d7969fcd9b6ee1ca8fd0cc9e484512", size = 951215, upload-time = "2026-12-24T07:25:11.482Z" },
 ]
 
 [[package]]
@@ -1940,22 +1940,6 @@ wheels = [
 ]
 
 [[package]]
-name = "msrest"
-version = "0.7.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "azure-core" },
-    { name = "certifi" },
-    { name = "isodate" },
-    { name = "requests" },
-    { name = "requests-oauthlib" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/68/77/8397c8fb8fc257d8ea0fa66f8068e073278c65f05acb17dcb22a02bfdc42/msrest-0.7.1.zip", hash = "sha256:6e7661f46f3afd88b75667b7187a92829924446c7ea1d169be8c4bb7eeb788b9", size = 175332, upload-time = "2022-06-13T22:41:25.111Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/15/cf/f2966a2638144491f8696c27320d5219f48a072715075d168b31d3237720/msrest-0.7.1-py3-none-any.whl", hash = "sha256:21120a810e1233e5e6cc7fe40b474eeb4ec6f757a15d7cf86702c369f9567c32", size = 85384, upload-time = "2022-06-13T22:41:22.42Z" },
-]
-
-[[package]]
 name = "multidict"
 version = "6.7.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2348,15 +2332,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/b7/b5/4da41c328788f575838f97a098fe8ca691ebc6f6fd73ad4a262ee40b184d/numpy-2.5.4-cp315-cp315t-win32.whl", hash = "sha256:ad62a416ddcf863bf44bba76fbf6b53366ab0692e294f51cae4b5fbe0d246788", size = 6335804, upload-time = "2026-10-10T20:05:19.921Z" },
     { url = "https://files.pythonhosted.org/packages/98/94/6482ddfa3d312490cb9358f375bf2ad56427dbea8769187158e94d653753/numpy-2.5.4-cp315-cp315t-win_amd64.whl", hash = "sha256:38f47be9f74ab870d2633b5456ae519c43758a8d1fd05342f0ce4ecc034396ee", size = 12890095, upload-time = "2026-10-10T20:05:21.875Z" },
     { url = "https://files.pythonhosted.org/packages/48/7f/c2d1b436b6e7cfebac140c2579a298344b85f2991a2ce5c3615cefb29400/numpy-2.5.4-cp315-cp315t-win_arm64.whl", hash = "sha256:7a14a461d9340f1b46b8648578aed9cdb8b3b018a8fac6c1dde2c9192a01a87f", size = 10883718, upload-time = "2026-10-10T20:05:28.547Z" },
-]
-
-[[package]]
-name = "oauthlib"
-version = "4.0.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/33/17/2bb072de0b990303c985f26869fd47bb179024a051f47e7f9d208eb92f8e/oauthlib-4.0.1.tar.gz", hash = "sha256:3d73febdb6faa00f277c81fb04be7b7586fb96fc3b7f0b9c772dada69a25ede7", size = 191219, upload-time = "2026-10-31T09:52:58.008Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/df/ef/3b8adde1b32a6f540758bff734d3442c621734c83708e5f02b0ba2f43b84/oauthlib-4.0.1-py3-none-any.whl", hash = "sha256:498a298876e996301950a5b053d12c31628bb7b895db03666430c69ce182eb61", size = 161934, upload-time = "2026-10-31T09:52:56.206Z" },
 ]
 
 [[package]]
@@ -3447,19 +3422,6 @@ wheels = [
 ]
 
 [[package]]
-name = "requests-oauthlib"
-version = "2.0.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "oauthlib" },
-    { name = "requests" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/42/f2/05f29bc3913aea15eb670be136045bf5c5bbf4b99ecb839da9b422bb2c85/requests-oauthlib-2.0.0.tar.gz", hash = "sha256:b3dffaebd884d8cd778494369603a9e7b58d29111bf6b41bdc2dcd87203af4e9", size = 55650, upload-time = "2024-03-22T20:32:29.939Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/5d/63d4ae3b9daea098d5d6f5da83984853c1bbacd5dc826764b249fe119d24/requests_oauthlib-2.0.0-py2.py3-none-any.whl", hash = "sha256:7dd8a5c40426b779b0868c404bdef9768deccf22749cde15852df527e6269b36", size = 24179, upload-time = "2024-03-22T20:32:28.055Z" },
-]
-
-[[package]]
 name = "requests-toolbelt"
 version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -4348,7 +4310,7 @@ requires-dist = [
     { name = "asyncstdlib", specifier = "~=3.10" },
     { name = "azure-identity", marker = "extra == 'azure'", specifier = "~=1.16" },
     { name = "azure-mgmt-compute", marker = "extra == 'azure'", specifier = "~=35.0.0" },
-    { name = "azure-mgmt-network", marker = "extra == 'azure'", specifier = "~=22.0.0" },
+    { name = "azure-mgmt-network", marker = "extra == 'azure'", specifier = ">=22.0,<34.1" },
     { name = "pg8000", specifier = "~=1.19" },
     { name = "python-daemon", specifier = "~=3.1" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'", specifier = ">=4.13.0" },
